@@ -1,0 +1,282 @@
+/* Custom CSS for Sign Language Understanding System */
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+/* Video Container */
+.video-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
+
+#videoElement {
+    transform: scaleX(-1); /* Mirror the video */
+    border-radius: 0.75rem;
+}
+
+#overlayCanvas {
+    transform: scaleX(-1); /* Mirror the overlay */
+    border-radius: 0.75rem;
+}
+
+/* Custom scrollbar for history */
+#gestureHistory::-webkit-scrollbar {
+    width: 6px;
+}
+
+#gestureHistory::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+#gestureHistory::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+#gestureHistory::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Gesture Badge Styles */
+.gesture-badge {
+    @apply inline-block px-3 py-1 text-sm font-medium rounded-full;
+    background: linear-gradient(45deg, #6366f1, #8b5cf6);
+    color: white;
+    margin: 0.25rem;
+    transition: transform 0.2s ease;
+}
+
+.gesture-badge:hover {
+    transform: scale(1.05);
+}
+
+/* History Item Styles */
+.history-item {
+    @apply flex items-center justify-between p-3 bg-gray-50 rounded-lg;
+    transition: background-color 0.2s ease;
+}
+
+.history-item:hover {
+    @apply bg-gray-100;
+}
+
+.history-timestamp {
+    @apply text-xs text-gray-500;
+}
+
+/* Connection Status Animations */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.status-connecting {
+    animation: pulse 2s infinite;
+}
+
+.status-connected {
+    @apply bg-green-500;
+}
+
+.status-disconnected {
+    @apply bg-red-500;
+}
+
+.status-error {
+    @apply bg-yellow-500;
+}
+
+/* Confidence Bar Animation */
+.confidence-bar {
+    transition: width 0.3s ease-in-out;
+}
+
+/* Button Loading State */
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    margin-left: -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Modal Animations */
+.modal-enter {
+    animation: modalEnter 0.3s ease-out;
+}
+
+.modal-exit {
+    animation: modalExit 0.3s ease-in;
+}
+
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes modalExit {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+}
+
+/* Gesture Recognition Feedback */
+.gesture-recognized {
+    animation: gestureFlash 0.5s ease-in-out;
+}
+
+@keyframes gestureFlash {
+    0%, 100% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: #dbeafe;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    #videoElement {
+        height: 200px;
+    }
+    
+    #overlayCanvas {
+        height: 200px;
+    }
+    
+    .grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    
+    .md\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    
+    .lg\:grid-cols-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .text-3xl {
+        font-size: 1.5rem;
+    }
+    
+    .text-2xl {
+        font-size: 1.25rem;
+    }
+    
+    .px-6 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .dark-mode {
+        @apply bg-gray-900 text-white;
+    }
+    
+    .dark-mode .bg-white {
+        @apply bg-gray-800;
+    }
+    
+    .dark-mode .text-gray-800 {
+        @apply text-gray-200;
+    }
+    
+    .dark-mode .bg-gray-50 {
+        @apply bg-gray-700;
+    }
+}
+
+/* Accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus styles for keyboard navigation */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .bg-indigo-50 {
+        background-color: #ffffff;
+        border: 2px solid #6366f1;
+    }
+    
+    .text-indigo-800 {
+        color: #000000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
